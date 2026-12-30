@@ -61,9 +61,9 @@ export default function Page(){
  return <div>
   <div className="ribbon">{L("بيانات تجريبية وهمية — Demo data only. الأسعار والأسماء للعرض فقط","Fictional demo data — prices and names are for demonstration only")}</div>
   <header className="top"><div className="wrap">
-   <div className="brand">{L("بيت الخدمات","Bayt Services")}<small>{L("نموذج تجريبي D3 — حاسبة ومصمم وحجوزات","D3 demo — calculator, configurator & booking")}</small></div>
+   <div className="brand"><span className="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 10v9h12v-9" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/><circle cx="12" cy="14.5" r="2.2" fill="#fff"/></svg></span><span>{L("بيت الخدمات","Bayt Services")}<small>{L("نموذج تجريبي D3 — حاسبة ومصمم وحجوزات","D3 demo — calculator, configurator & booking")}</small></span></div>
    <nav className="main">{nav.map(([v,t])=><button key={v} className={view===v?"on":""} onClick={()=>{setView(v);setErr("");setMsg("")}}>{t}</button>)}
-   <button onClick={()=>setLang(ar?"en":"ar")}>{ar?"EN":"عربي"}</button></nav>
+   <button className="lang" onClick={()=>setLang(ar?"en":"ar")}>{ar?"EN":"عربي"}</button></nav>
   </div></header>
   <main className="wrap">
    {msg&&<div className="ok">{msg}</div>}{err&&<div className="err">{err}</div>}
@@ -79,19 +79,76 @@ export default function Page(){
  </div>;
 }
 
+
+function Steps({L,items}){return <div className="steps">{items.map((t,i)=><span key={t} className={i===2?"dim":""}><b>{i+1}</b>{t}</span>)}</div>}
+function PageHead({L,color,tag,title,sub}){return <div className="pagehead"><span className="eyebrow"><i style={{background:color}}></i>{tag}</span><h2>{title}</h2><p>{sub}</p>
+<Steps L={L} items={[L("اختار","Choose"),L("خصّص وشوف السعر","Customise & price"),L("أكّد وتابع بكود","Confirm & track")]}/></div>}
+function SofaSVG({fabric="#e8dcc8",wood="#a9744f",w=220}){
+ const sw=Math.min(300,Math.max(190,w*1.05));
+ return <svg width="100%" height="150" viewBox="0 0 340 170" role="img" aria-label="sofa preview">
+ <ellipse cx="170" cy="152" rx="130" ry="10" fill="rgba(25,25,36,.12)"/>
+ <rect x={170-sw/2} y="52" width={sw} height="62" rx="20" fill={fabric}/>
+ <rect x={170-sw/2+14} y="62" width={sw/2-22} height="44" rx="14" fill="rgba(255,255,255,.35)"/>
+ <rect x={178} y="62" width={sw/2-22} height="44" rx="14" fill="rgba(255,255,255,.35)"/>
+ <rect x={170-sw/2-16} y="82" width="34" height="56" rx="15" fill={fabric}/>
+ <rect x={170+sw/2-18} y="82" width="34" height="56" rx="15" fill={fabric}/>
+ <rect x={170-sw/2+8} y="104" width={sw-16} height="34" rx="14" fill={fabric} stroke="rgba(25,25,36,.08)"/>
+ <rect x={170-sw/2+16} y="138" width="10" height="16" rx="4" fill={wood}/>
+ <rect x={170+sw/2-26} y="138" width="10" height="16" rx="4" fill={wood}/>
+ <circle cx="128" cy="88" r="15" fill="#ffb020"/><circle cx="216" cy="88" r="15" fill="#ff5a5f"/>
+ </svg>}
+function PieceSVG({item,fabric,wood,w}){
+ if(item==="sofa")return <SofaSVG fabric={fabric} wood={wood} w={w}/>;
+ if(item==="table")return <svg width="100%" height="150" viewBox="0 0 340 170"><ellipse cx="170" cy="152" rx="125" ry="10" fill="rgba(25,25,36,.12)"/>
+ <rect x="55" y="66" width="230" height="18" rx="8" fill={wood}/><rect x="70" y="84" width="14" height="62" rx="6" fill={wood}/><rect x="256" y="84" width="14" height="62" rx="6" fill={wood}/>
+ <rect x="96" y="98" width="52" height="10" rx="5" fill={fabric}/><rect x="192" y="98" width="52" height="10" rx="5" fill={fabric}/>
+ <rect x="104" y="108" width="9" height="38" fill={wood}/><rect x="135" y="108" width="9" height="38" fill={wood}/><rect x="200" y="108" width="9" height="38" fill={wood}/><rect x="231" y="108" width="9" height="38" fill={wood}/>
+ <circle cx="170" cy="52" r="13" fill="#00b39b"/><rect x="166" y="58" width="8" height="10" fill="#ffb020"/></svg>;
+ if(item==="wardrobe")return <svg width="100%" height="150" viewBox="0 0 340 170"><ellipse cx="170" cy="156" rx="105" ry="9" fill="rgba(25,25,36,.12)"/>
+ <rect x="95" y="16" width="150" height="136" rx="12" fill={wood}/><rect x="107" y="28" width="58" height="112" rx="8" fill="rgba(255,255,255,.28)"/><rect x="175" y="28" width="58" height="112" rx="8" fill="rgba(255,255,255,.28)"/>
+ <circle cx="160" cy="86" r="5" fill="#ffd166"/><circle cx="180" cy="86" r="5" fill="#ffd166"/></svg>;
+ return <svg width="100%" height="150" viewBox="0 0 340 170"><ellipse cx="170" cy="152" rx="130" ry="10" fill="rgba(25,25,36,.12)"/>
+ <rect x="52" y="42" width="26" height="96" rx="11" fill={wood}/><rect x="66" y="92" width="222" height="40" rx="15" fill={fabric}/>
+ <rect x="80" y="76" width="66" height="30" rx="13" fill="#fff"/><rect x="150" y="92" width="138" height="40" rx="15" fill="#ffb020" opacity=".85"/>
+ <rect x="78" y="132" width="10" height="16" fill={wood}/><rect x="262" y="132" width="10" height="16" fill={wood}/></svg>}
+function CarSVG({color="#2f7bff"}){return <svg width="100%" height="110" viewBox="0 0 340 140"><ellipse cx="170" cy="122" rx="135" ry="9" fill="rgba(25,25,36,.12)"/>
+ <path d="M38 96c4-24 22-34 52-40l28-26c8-8 20-12 34-12h44c16 0 28 5 40 16l24 22c26 5 40 16 42 40l-2 14H40z" fill={color}/>
+ <path d="M104 56l22-22c5-5 12-7 22-7h8v29zM168 27h26c11 0 20 4 29 12l18 17h-73z" fill="#dff0ff"/>
+ <circle cx="98" cy="110" r="19" fill="#191924"/><circle cx="98" cy="110" r="9" fill="#fff"/><circle cx="246" cy="110" r="19" fill="#191924"/><circle cx="246" cy="110" r="9" fill="#fff"/>
+ <rect x="292" y="82" width="16" height="9" rx="4" fill="#ffd166"/></svg>}
+
 function Home({L,go}){
- const cards=[
-  ["config",L("صمّم قطعة أثاث","Design a furniture piece"),L("المقاس والخامة والقماش والإضافات — السعر والعربون ومدة التصنيع يتحسبوا لحظياً.","Dimensions, material, fabric and options — live price, deposit and production lead time.")],
-  ["calc",L("احسب تكلفة خدمة","Estimate a service"),L("تنظيف بالمتر وعدد الغرف والتكرار والإضافات، مع حجز موعد زيارة.","Cleaning by area, rooms, frequency and add-ons, with a visit slot booking.")],
-  ["rental",L("احجز سيارة","Book a rental car"),L("تقويم توافر حقيقي: الأيام المحجوزة والمحظورة ظاهرة قبل ما تحجز.","Real availability calendar: booked and blocked days shown before you book.")],
-  ["intake",L("اطلب عرض سعر لمشروع","Request a project quote"),L("نوع المشروع والمكان والميزانية والمدة — طلب مؤهل يوصل للإدارة جاهز.","Project type, location, budget and timeline — a qualified brief, ready for the team.")]];
+ const tiles=[
+  ["config","t-config wide",L("أثاث حسب الطلب","Made-to-order furniture"),L("صمّم قطعة أثاث","Design a furniture piece"),L("المقاس والخامة والقماش والإضافات — شوف القطعة والسعر والعربون ومدة التصنيع لحظياً قبل ما تطلب.","Dimensions, material, fabric and options — see the piece, price, deposit and lead time live before you order.")],
+  ["calc","t-calc",L("خدمات منزلية","Home services"),L("احسب تكلفة خدمة","Estimate a service"),L("تنظيف بالمتر والغرف والتكرار، مع حجز موعد زيارة.","Cleaning by area, rooms and frequency, with a visit slot.")],
+  ["rental","t-rental",L("إيجار سيارات","Car rental"),L("احجز سيارة","Book a rental car"),L("تقويم توافر حقيقي — الأيام المحجوزة ظاهرة قبل الحجز.","Real availability calendar — booked days shown up front.")],
+  ["intake","t-intake wide",L("مشاريع وتشطيبات","Projects & finishing"),L("اطلب عرض سعر لمشروع","Request a project quote"),L("نوع المشروع والمكان والميزانية والمدة — طلب مؤهل يوصل للإدارة جاهز من غير مكالمات رايحة جاية.","Project type, location, budget and timeline — a qualified brief, ready for the team, no back-and-forth calls.")] ];
  return <div>
-  <section className="hero"><h1>{L("سعر واضح قبل ما تكلمنا","A clear price before you ever call us")}</h1>
-  <p>{L("أربع طرق لطلب الخدمة في نظام واحد: مصمم قطع، حاسبة أسعار، تقويم حجوزات، ونموذج طلب مؤهل — وكل طلب له كود تتبع ولوحة إدارة واحدة.","Four ways to request a service in one system: configurator, price estimator, booking calendar and qualified intake — every request gets a tracking code and one admin dashboard.")}</p></section>
-  <div className="grid">{cards.map(([v,t,d])=><div className="card" key={v}><h3>{t}</h3><p className="muted">{d}</p><button className="primary" onClick={()=>go(v)}>{L("جرّب الآن","Try it")}</button></div>)}</div>
-  <div className="card" style={{marginTop:14}}><h3>{L("عندك طلب بالفعل؟","Already have a request?")}</h3>
-  <p className="muted">{L("تابع حالة التصنيع أو الحجز بكود الطلب ورقم موبايلك.","Track production or booking status with your code and mobile number.")}</p>
-  <button onClick={()=>go("track")}>{L("تتبع طلبك","Track your request")}</button></div>
+  <section className="hero"><div>
+   <span className="eyebrow"><i style={{background:"#ff5a5f"}}></i>{L("منصة خدمات — نموذج تجريبي","Service platform — demo")}</span>
+   <h1>{L("سعر واضح ","A clear price ")}<span className="hl">{L("قبل ما تكلمنا","before you call")}</span></h1>
+   <p>{L("أربع طرق لطلب الخدمة في نظام واحد: مصمم قطع، حاسبة أسعار، تقويم حجوزات، ونموذج طلب مؤهل — وكل طلب له كود تتبع ولوحة إدارة واحدة.","Four ways to request a service in one system: configurator, estimator, booking calendar and qualified intake — every request gets a tracking code and one admin dashboard.")}</p>
+   <div className="trust"><span>✓ {L("سعر لحظي مفصّل","Live itemised price")}</span><span>✓ {L("عربون واضح","Clear deposit")}</span><span>✓ {L("تتبع بكود","Track by code")}</span><span>✓ {L("بدون مكالمات","No phone tag")}</span></div>
+  </div>
+  <div className="heroart" aria-hidden="true">
+   <div className="floatcard fc-sofa"><SofaSVG fabric="#f2c9a0" wood="#8a5a36" w={240}/></div>
+   <div className="floatcard fc-price"><div className="muted" style={{color:"#c9c9d8"}}>{L("إجمالي تقديري","Estimated total")}</div><div className="big">EGP 27,585</div><div>{L("عربون ٥٠٪ · تصنيع ٢١ يوم","50% deposit · 21-day build")}</div></div>
+   <div className="floatcard fc-cal"><b>{L("توافر السيارات","Car availability")}</b><div className="minical">{Array.from({length:21},(_,i)=><i key={i} className={i===5||i===6?"off":i>=10&&i<13?"sel":""}>{i+1}</i>)}</div></div>
+  </div></section>
+  <div className="bento">{tiles.map(([v,cls,tag,t,d])=><button type="button" className={"tile "+cls} key={v} onClick={()=>go(v)}>
+   <span className="tag">{tag}</span><h3>{t}</h3><p>{d}</p>
+   <span className="art">{v==="config"&&<SofaSVG fabric="#fff" wood="#a9744f" w={230}/>}{v==="rental"&&<CarSVG/>}
+   {v==="calc"&&<svg width="100%" height="86" viewBox="0 0 300 90"><rect x="8" y="18" width="284" height="14" rx="7" fill="rgba(255,255,255,.65)"/><rect x="8" y="18" width="190" height="14" rx="7" fill="#00b39b"/><circle cx="198" cy="25" r="17" fill="#fff" stroke="#00b39b" strokeWidth="5"/></svg>}
+   {v==="intake"&&<svg width="100%" height="86" viewBox="0 0 300 90"><rect x="8" y="10" width="150" height="66" rx="16" fill="rgba(255,255,255,.8)"/><rect x="24" y="26" width="92" height="10" rx="5" fill="#7c4dff"/><rect x="24" y="46" width="66" height="10" rx="5" fill="#c9b8ff"/><rect x="176" y="10" width="116" height="66" rx="16" fill="#191924"/><text x="234" y="52" fontSize="19" fontWeight="900" fill="#ffd166" textAnchor="middle">HOT lead</text></svg>}</span>
+   <span className="go">{L("جرّب الآن","Try it")}<b>←</b></span></button>)}</div>
+  <div className="how">
+   <div className="card"><div className="num">01</div><h3>{L("اختار وخصّص","Choose & customise")}</h3><p className="muted">{L("مقاسات وخامات أو مساحة وتكرار أو تواريخ حجز — كله باختيارات بصرية سريعة.","Sizes and materials, area and frequency, or booking dates — all visual, all quick.")}</p></div>
+   <div className="card"><div className="num" style={{color:"#00b39b"}}>02</div><h3>{L("شوف السعر مفصّل","See the price, itemised")}</h3><p className="muted">{L("كل بند بسعره: الأساسي والمقاس والإضافات والعربون والباقي — من غير مفاجآت.","Every line priced: base, size, options, deposit and balance — no surprises.")}</p></div>
+   <div className="card"><div className="num" style={{color:"#2f7bff"}}>03</div><h3>{L("أكّد وتابع بكود","Confirm & track by code")}</h3><p className="muted">{L("طلبك يوصل للإدارة جاهز، وانت تتابع حالته برقم الطلب وموبايلك.","Your request lands ready for the team; you track it with code + mobile.")}</p></div>
+  </div>
+  <div className="trackstrip"><div><h3>{L("عندك طلب بالفعل؟","Already have a request?")}</h3>
+  <p>{L("تابع حالة التصنيع أو الحجز بكود الطلب ورقم موبايلك — جرّب CFG-1001 مع 01012345678.","Track production or booking with your code and mobile — try CFG-1001 with 01012345678.")}</p></div>
+  <button onClick={()=>go("track")}>{L("تتبع طلبك ←","Track your request →")}</button></div>
  </div>;
 }
 
@@ -134,29 +191,39 @@ function Config({L,ar,db,addRecord,setMsg,setErr,go}){
   const rec=addRecord("config",{name:f.name,phone:f.phone,total:Math.round(total),deposit:Math.round(deposit),lead,
    detail:`${items[item][0]} ${w}×${d}×${h} — ${mats[mat][0]} / ${fabrics[fabric][0]}${opts.length?" + "+opts.map(o=>options[o][0]).join("، "):""}`});
   setDone(rec);setMsg("");};
- return <div><h2>{L("صمّم قطعتك","Design your piece")}</h2>
- <p className="muted">{L("قطع مصنوعة حسب الطلب. السعر تقديري تجريبي ويتأكد بعد المعاينة.","Made to order. Demo estimate, confirmed after measurement.")}</p>
- <div className="grid"><div className="card">
-  <label>{L("القطعة","Item")}</label><select value={item} onChange={e=>setItem(e.target.value)}>{Object.entries(items).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select>
-  <div className="row"><div><label>{L("العرض (سم)","Width (cm)")}</label><input type="number" value={w} onChange={e=>setW(+e.target.value)}/></div>
-  <div><label>{L("العمق (سم)","Depth (cm)")}</label><input type="number" value={d} onChange={e=>setD(+e.target.value)}/></div>
+ const fabricColor={linen:"#e8dcc8",velvet:"#7c4dff",leather:"#9a5b33"}[fabric];
+ const woodColor={beech:"#c99a68",oak:"#a9744f",walnut:"#6b4226"}[mat];
+ return <div><PageHead L={L} color="#ff7a45" tag={L("أثاث حسب الطلب","Made-to-order furniture")} title={L("صمّم قطعتك","Design your piece")} sub={L("قطع مصنوعة حسب الطلب. السعر تقديري تجريبي ويتأكد بعد المعاينة.","Made to order. Demo estimate, confirmed after measurement.")}/>
+ <div className="layout"><div className="card">
+  <div className="preview"><PieceSVG item={item} fabric={fabricColor} wood={woodColor} w={w}/>
+   <span className="dims">{items[item][0]} · {w}×{d}×{h} {L("سم","cm")} · {mats[mat][0]} · {fabrics[fabric][0]}</span></div>
+  <label>{L("القطعة","Item")}</label>
+  <div className="choices">{Object.entries(items).map(([k,v])=><button type="button" key={k} className={"choice"+(item===k?" on":"")} onClick={()=>setItem(k)}>{v[0]}<small>{L("من","from")} {egp(v[1])}</small></button>)}</div>
+  <label>{L("العرض (سم)","Width (cm)")} — {w}</label>
+  <div className="sliderrow"><input type="range" min="60" max="400" value={w} onChange={e=>setW(+e.target.value)}/><output>{w} {L("سم","cm")}</output></div>
+  <div className="row"><div><label>{L("العمق (سم)","Depth (cm)")}</label><input type="number" value={d} onChange={e=>setD(+e.target.value)}/></div>
   <div><label>{L("الارتفاع (سم)","Height (cm)")}</label><input type="number" value={h} onChange={e=>setH(+e.target.value)}/></div></div>
-  <label>{L("الخامة","Material")}</label><select value={mat} onChange={e=>setMat(e.target.value)}>{Object.entries(mats).map(([k,v])=><option key={k} value={k}>{v[0]} ×{v[1]}</option>)}</select>
-  <label>{L("القماش / التشطيب","Fabric / finish")}</label><select value={fabric} onChange={e=>setFabric(e.target.value)}>{Object.entries(fabrics).map(([k,v])=><option key={k} value={k}>{v[0]}{v[1]?" +"+egp(v[1]):""}</option>)}</select>
+  <label>{L("الخامة","Material")}</label>
+  <div className="choices">{Object.entries(mats).map(([k,v])=><button type="button" key={k} className={"choice"+(mat===k?" on":"")} onClick={()=>setMat(k)}>
+   <span className="swatch" style={{background:{beech:"#c99a68",oak:"#a9744f",walnut:"#6b4226"}[k]}}></span>{v[0]}<small>×{v[1]}</small></button>)}</div>
+  <label>{L("القماش / التشطيب","Fabric / finish")}</label>
+  <div className="choices">{Object.entries(fabrics).map(([k,v])=><button type="button" key={k} className={"choice"+(fabric===k?" on":"")} onClick={()=>setFabric(k)}>
+   <span className="swatch" style={{background:{linen:"#e8dcc8",velvet:"#7c4dff",leather:"#9a5b33"}[k]}}></span>{v[0]}<small>{v[1]?"+"+egp(v[1]):L("مشمول","included")}</small></button>)}</div>
   <label>{L("إضافات","Options")}</label>
-  {Object.entries(options).map(([k,v])=><div className="check" key={k}><input type="checkbox" checked={opts.includes(k)} onChange={()=>toggle(k)}/><span>{v[0]} — {egp(v[1])}</span></div>)}
+  {Object.entries(options).map(([k,v])=><label className={"check"+(opts.includes(k)?" on":"")} key={k} style={{margin:"8px 0"}}><input type="checkbox" checked={opts.includes(k)} onChange={()=>toggle(k)}/><span>{v[0]}</span><span className="amt">+{egp(v[1])}</span></label>)}
  </div>
- <div className="card"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
+ <div className="card summary"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
   <div><span>{L("سعر أساسي","Base")} — {items[item][0]}</span><b>{egp(items[item][1])}</b></div>
   <div><span>{L("المقاس","Size")} {area.toFixed(2)} م² × {egp(db.rules.configRate)}</span><b>{egp(sizeCost)}</b></div>
   <div><span>{L("فرق الخامة","Material uplift")} — {mats[mat][0]}</span><b>{egp(matExtra)}</b></div>
   <div><span>{L("القماش","Fabric")} — {fabrics[fabric][0]}</span><b>{egp(fabrics[fabric][1])}</b></div>
   <div><span>{L("الإضافات","Options")}</span><b>{egp(optCost)}</b></div>
-  <div style={{borderTop:"1px solid #d8cfba",paddingTop:8}}><span>{L("الإجمالي التقديري","Estimated total")}</span><span className="price">{egp(total)}</span></div>
+  <div className="tot"><span>{L("الإجمالي التقديري","Estimated total")}</span><span className="price">{egp(total)}</span></div>
   <div><span>{L("العربون المطلوب","Deposit due")} ({db.rules.depositPct}%)</span><b>{egp(deposit)}</b></div>
   <div><span>{L("الباقي عند الاستلام","Balance on delivery")}</span><b>{egp(total-deposit)}</b></div>
   <div><span>{L("مدة التصنيع","Production lead time")}</span><b>{lead} {L("يوم","days")}</b></div>
  </div>
+ <p className="muted">✓ {L("ضمان على التصنيع · معاينة قبل التنفيذ · تتبع بكود","Build warranty · measurement first · track by code")}</p>
  <Contact L={L} f={f} setF={setF}/>
  <button className="coral" style={{marginTop:14,width:"100%"}} onClick={submit}>{L("إرسال طلب التصنيع","Submit production request")}</button>
  <Done L={L} rec={done} go={go}/>
@@ -185,29 +252,35 @@ function Calc({L,ar,db,addRecord,setMsg,setErr,go}){
   const rec=addRecord("service",{name:f.name,phone:f.phone,total:Math.round(total),deposit:0,slot,date,
    detail:`${types[type][0]} ${area}م² — ${rooms} ${L("غرف","rooms")} — ${ZONES.find(z=>z.id===zone)[ar?"ar":"en"]} — ${freqs[freq][0]}`});
   setDone(rec);};
- return <div><h2>{L("حاسبة تكلفة الخدمة","Service cost estimator")}</h2>
- <p className="muted">{L("سعر تقريبي تجريبي في نطاق ±١٠٪، والسعر النهائي بعد المعاينة.","Demo estimate within ±10%; final price after inspection.")}</p>
- <div className="grid"><div className="card">
-  <label>{L("نوع الخدمة","Service type")}</label><select value={type} onChange={e=>setType(e.target.value)}>{Object.entries(types).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select>
-  <div className="row"><div><label>{L("المساحة (م²)","Area (m²)")}</label><input type="number" value={area} onChange={e=>setArea(+e.target.value)}/></div>
-  <div><label>{L("الغرف","Rooms")}</label><input type="number" min="1" value={rooms} onChange={e=>setRooms(+e.target.value)}/></div>
-  <div><label>{L("الحمامات","Bathrooms")}</label><input type="number" min="1" value={baths} onChange={e=>setBaths(+e.target.value)}/></div></div>
-  <label>{L("التكرار","Frequency")}</label><select value={freq} onChange={e=>setFreq(e.target.value)}>{Object.entries(freqs).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select>
+ return <div><PageHead L={L} color="#00b39b" tag={L("خدمات منزلية","Home services")} title={L("حاسبة تكلفة الخدمة","Service cost estimator")} sub={L("سعر تقريبي تجريبي في نطاق ±١٠٪، والسعر النهائي بعد المعاينة.","Demo estimate within ±10%; final price after inspection.")}/>
+ <div className="layout"><div className="card">
+  <label>{L("نوع الخدمة","Service type")}</label>
+  <div className="choices">{Object.entries(types).map(([k,v])=><button type="button" key={k} className={"choice"+(type===k?" on":"")} onClick={()=>setType(k)}>{v[0]}<small>×{v[1]}</small></button>)}</div>
+  <label>{L("المساحة (م²)","Area (m²)")} — {area}</label>
+  <div className="sliderrow"><input type="range" min="30" max="600" step="5" value={Math.min(area,600)} onChange={e=>setArea(+e.target.value)}/><output>{area} م²</output></div>
+  <div className="row">
+   <div><label>{L("الغرف","Rooms")}</label><div className="stepper"><button type="button" aria-label="-" onClick={()=>setRooms(Math.max(1,rooms-1))}>−</button><output>{rooms}</output><button type="button" aria-label="+" onClick={()=>setRooms(rooms+1)}>+</button></div></div>
+   <div><label>{L("الحمامات","Bathrooms")}</label><div className="stepper"><button type="button" aria-label="-" onClick={()=>setBaths(Math.max(1,baths-1))}>−</button><output>{baths}</output><button type="button" aria-label="+" onClick={()=>setBaths(baths+1)}>+</button></div></div>
+  </div>
+  <label>{L("التكرار — كل ما زاد، الخصم زاد","Frequency — more often, more discount")}</label>
+  <div className="chips">{Object.entries(freqs).map(([k,v])=><button type="button" key={k} className={"chip"+(freq===k?" on":"")} onClick={()=>setFreq(k)}>{v[0]}</button>)}</div>
   <label>{L("إضافات","Add-ons")}</label>
-  {Object.entries(adds).map(([k,v])=><div className="check" key={k}><input type="checkbox" checked={addons.includes(k)} onChange={()=>toggle(k)}/><span>{v[0]} — {egp(v[1])}</span></div>)}
+  {Object.entries(adds).map(([k,v])=><label className={"check"+(addons.includes(k)?" on":"")} key={k} style={{margin:"8px 0"}}><input type="checkbox" checked={addons.includes(k)} onChange={()=>toggle(k)}/><span>{v[0]}</span><span className="amt">+{egp(v[1])}</span></label>)}
   <label>{L("المنطقة","Zone")}</label><select value={zone} onChange={e=>setZone(e.target.value)}>{ZONES.map(z=><option key={z.id} value={z.id}>{ar?z.ar:z.en}{z.fee?" +"+egp(z.fee):""}</option>)}</select>
-  <div className="row"><div><label>{L("تاريخ الزيارة","Visit date")}</label><input type="date" value={date} min={today()} onChange={e=>setDate(e.target.value)}/></div>
-  <div><label>{L("الموعد","Time slot")}</label><select value={slot} onChange={e=>setSlot(e.target.value)}>{["09:00","10:00","12:00","14:00","16:00"].map(s=><option key={s}>{s}</option>)}</select></div></div>
+  <label>{L("تاريخ الزيارة","Visit date")}</label><input type="date" value={date} min={today()} onChange={e=>setDate(e.target.value)}/>
+  <label>{L("الموعد","Time slot")}</label>
+  <div className="chips">{["09:00","10:00","12:00","14:00","16:00"].map(s2=><button type="button" key={s2} className={"chip"+(slot===s2?" on":"")} onClick={()=>setSlot(s2)} dir="ltr">{s2}</button>)}</div>
  </div>
- <div className="card"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
+ <div className="card summary"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
   <div><span>{area} م² × {egp(db.rules.cleanPerM2)} × {types[type][1]}</span><b>{egp(base)}</b></div>
   <div><span>{L("غرف وحمامات إضافية","Extra rooms & bathrooms")}</span><b>{egp(roomsCost)}</b></div>
   <div><span>{L("الإضافات","Add-ons")}</span><b>{egp(addCost)}</b></div>
   <div><span>{L("رسوم المنطقة","Zone fee")}</span><b>{egp(zoneFee)}</b></div>
   <div><span>{L("خصم التكرار","Frequency discount")}</span><b>−{egp(discount)}</b></div>
-  <div style={{borderTop:"1px solid #d8cfba",paddingTop:8}}><span>{L("النطاق التقديري","Estimated range")}</span><span className="price">{egp(total*.9)} – {egp(total*1.1)}</span></div>
+  <div className="tot"><span>{L("النطاق التقديري","Estimated range")}</span><span className="price" dir="ltr" style={{fontSize:21,whiteSpace:"nowrap"}}>{egp(total*.9)} – {egp(total*1.1)}</span></div>
   <div><span>{L("الموعد المختار","Chosen slot")}</span><b dir="ltr">{date} {slot}</b></div>
  </div>
+ <p className="muted">✓ {L("فريق موثّق · أدوات ومواد علينا · إعادة تنظيف لو مش راضي","Verified team · tools & supplies included · re-clean guarantee")}</p>
  <Contact L={L} f={f} setF={setF}/>
  <button className="coral" style={{marginTop:14,width:"100%"}} onClick={submit}>{L("حجز الزيارة","Book the visit")}</button>
  <Done L={L} rec={done} go={go}/>
@@ -234,27 +307,34 @@ function Rental({L,ar,db,addRecord,setMsg,setErr,go}){
   const rec=addRecord("rental",{name:f.name,phone:f.phone,total:Math.round(total),deposit:Math.round(deposit),carId,from,to,
    detail:`${ar?car.ar:car.en} — ${from} ← ${to} (${days} ${L("يوم","days")}) — ${ZONES.find(z=>z.id===zone)[ar?"ar":"en"]}`});
   setDone(rec);};
- return <div><h2>{L("حجز سيارة","Book a rental car")}</h2>
- <p className="muted">{L("الأيام المشطوبة محجوزة أو محظورة للصيانة — اختار فترة متاحة.","Crossed-out days are booked or blocked for maintenance — pick an available range.")}</p>
- <div className="grid"><div className="card">
-  <label>{L("السيارة","Car")}</label><select value={carId} onChange={e=>setCarId(e.target.value)}>{CARS.map(c=><option key={c.id} value={c.id}>{ar?c.ar:c.en} — {egp(c.rate)}/{L("يوم","day")} — {c.seats} {L("مقاعد","seats")}</option>)}</select>
+ const carColor={car1:"#2f7bff",car2:"#7c4dff",car3:"#00b39b",car4:"#ff7a45"}[carId];
+ return <div><PageHead L={L} color="#2f7bff" tag={L("إيجار سيارات","Car rental")} title={L("حجز سيارة","Book a rental car")} sub={L("الأيام المشطوبة محجوزة أو محظورة للصيانة — اختار فترة متاحة وشوف الإجمالي قبل التأكيد.","Crossed-out days are booked or blocked — pick an available range and see the total before confirming.")}/>
+ <div className="layout"><div className="card">
+  <div className="preview" style={{background:"linear-gradient(160deg,#dbe9ff,#e9e2ff 60%,#ffe7ef)"}}><CarSVG color={carColor}/>
+   <span className="dims">{ar?car.ar:car.en} · {car.seats} {L("مقاعد","seats")} · {egp(car.rate)}/{L("يوم","day")}</span></div>
+  <label>{L("السيارة","Car")}</label>
+  <div className="choices">{CARS.map(c=><button type="button" key={c.id} className={"choice"+(carId===c.id?" on":"")} onClick={()=>setCarId(c.id)}>{ar?c.ar:c.en}<small>{egp(c.rate)}/{L("يوم","day")} · {c.seats} {L("مقاعد","seats")}</small></button>)}</div>
   <div className="row"><div><label>{L("الاستلام","Pickup")}</label><input type="date" value={from} min={today()} onChange={e=>setFrom(e.target.value)}/></div>
   <div><label>{L("الإرجاع","Return")}</label><input type="date" value={to} min={addDays(from,1)} onChange={e=>setTo(e.target.value)}/></div></div>
   <label>{L("مكان الاستلام / التوصيل","Pickup / delivery zone")}</label>
-  <select value={zone} onChange={e=>setZone(e.target.value)}>{ZONES.map(z=><option key={z.id} value={z.id}>{ar?z.ar:z.en}{z.fee?" +"+egp(z.fee):" — "+L("مجاني","free")}</option>)}</select>
+  <div className="chips">{ZONES.map(z=><button type="button" key={z.id} className={"chip"+(zone===z.id?" on":"")} onClick={()=>setZone(z.id)}>{ar?z.ar:z.en}{z.fee?" +"+egp(z.fee):" · "+L("مجاني","free")}</button>)}</div>
   <label>{L("تقويم التوافر (٦ أسابيع من أول الشهر)","Availability calendar (6 weeks from month start)")}</label>
   <div className="cal">{[L("أحد","Su"),L("إثنين","Mo"),L("ثلاثاء","Tu"),L("أربعاء","We"),L("خميس","Th"),L("جمعة","Fr"),L("سبت","Sa")].map(d=><div className="head" key={d}>{d}</div>)}
-  {calDays.map(d=><button type="button" key={d} disabled={d<today()} className={(busy.has(d)?"off ":"")+(d>=from&&d<to?"sel":"")}
+  {calDays.map(d=><button type="button" key={d} disabled={d<today()} className={(busy.has(d)?"off ":"")+(d===from||d===addDays(to,-1)?"sel":d>from&&d<to?"inrange":"")}
     onClick={()=>{if(d<from||daysBetween(from,d)>30){setFrom(d);setTo(addDays(d,3))}else setTo(addDays(d,1))}}>{+d.slice(8)}</button>)}</div>
+  <div className="legend"><span><i style={{background:"#2f7bff"}}></i>{L("اختيارك","Your range")}</span>
+  <span><i style={{background:"#ffe4e4"}}></i>{L("محجوز / صيانة","Booked / maintenance")}</span>
+  <span><i style={{background:"#fff",border:"1.5px solid #f0e4d8"}}></i>{L("متاح","Available")}</span></div>
   <p className="muted">{L("اضغط يوم لبدء الحجز، ويوم تاني لتحديد الإرجاع.","Tap a day to start, another to set return.")}</p>
  </div>
- <div className="card"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
+ <div className="card summary"><h3>{L("تفاصيل السعر","Price breakdown")}</h3><div className="breakdown">
   <div><span>{ar?car.ar:car.en} × {days} {L("يوم","days")}</span><b>{egp(days*car.rate)}</b></div>
   <div><span>{L("رسوم التوصيل","Delivery fee")}</span><b>{egp(zoneFee)}</b></div>
-  <div style={{borderTop:"1px solid #d8cfba",paddingTop:8}}><span>{L("الإجمالي","Total")}</span><span className="price">{egp(total)}</span></div>
+  <div className="tot"><span>{L("الإجمالي","Total")}</span><span className="price">{egp(total)}</span></div>
   <div><span>{L("عربون الحجز","Booking deposit")} ({db.rules.rentalDepositPct}%)</span><b>{egp(deposit)}</b></div>
   <div><span>{L("التوافر","Availability")}</span><b>{conflict.length?L("غير متاح: ","Unavailable: ")+conflict.join(", "):L("متاح ✓","Available ✓")}</b></div>
  </div>
+ <p className="muted">✓ {L("تأمين أساسي · إلغاء مرن قبل الاستلام · توصيل لبابك","Basic insurance · flexible cancellation · door delivery")}</p>
  <Contact L={L} f={f} setF={setF}/>
  <button className="coral" style={{marginTop:14,width:"100%"}} disabled={!!conflict.length||days<1} onClick={submit}>{L("تأكيد الحجز","Confirm booking")}</button>
  {conflict.length>0&&<p className="muted">{L("غيّر التواريخ عشان تكمل — الحجز مقفول على الأيام غير المتاحة.","Change dates to continue — booking is blocked on unavailable days.")}</p>}
@@ -275,18 +355,32 @@ function Intake({L,ar,addRecord,setMsg,setErr}){
   const rec=addRecord("intake",{name:f.name,phone:f.phone,total:0,deposit:0,score,
    detail:`${types[ptype]} — ${loc} — ${L("ميزانية","budget")} ${budgets[budget]} — ${timelines[timeline]}${desc?" — "+desc:""}`});
   setDone(rec);setMsg(L("وصلنا طلبك — هنكلمك بعرض مبدئي بعد مراجعة التفاصيل.","Brief received — we will call with a preliminary quote after review."));};
- return <div><h2>{L("اطلب عرض سعر لمشروعك","Request a project quote")}</h2>
- <p className="muted">{L("أربع أسئلة سريعة بدل مكالمات رايحة جاية — كل ما التفاصيل أوضح، العرض أدق.","Four quick questions instead of back-and-forth calls — clearer brief, sharper quote.")}</p>
- <div className="card" style={{maxWidth:680}}>
-  <label>{L("نوع المشروع","Project type")}</label><select value={ptype} onChange={e=>setPtype(e.target.value)}>{Object.entries(types).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+ const scorePct={cold:30,warm:62,hot:94}[score];
+ return <div><PageHead L={L} color="#7c4dff" tag={L("مشاريع وتشطيبات","Projects & finishing")} title={L("اطلب عرض سعر لمشروعك","Request a project quote")} sub={L("أربع أسئلة سريعة بدل مكالمات رايحة جاية — كل ما التفاصيل أوضح، العرض أدق.","Four quick questions instead of back-and-forth calls — clearer brief, sharper quote.")}/>
+ <div className="layout"><div className="card">
+  <label>{L("نوع المشروع","Project type")}</label>
+  <div className="choices">{Object.entries(types).map(([k,v])=><button type="button" key={k} className={"choice"+(ptype===k?" on":"")} onClick={()=>setPtype(k)}>{v}</button>)}</div>
   <label>{L("مكان المشروع","Project location")}</label><input value={loc} onChange={e=>setLoc(e.target.value)} placeholder={L("مثال: التجمع الخامس","e.g. Fifth Settlement")}/>
-  <label>{L("الميزانية التقريبية (جنيه)","Approximate budget (EGP)")}</label><select value={budget} onChange={e=>setBudget(e.target.value)}>{Object.entries(budgets).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
-  <label>{L("إمتى عايز تبدأ؟","When do you want to start?")}</label><select value={timeline} onChange={e=>setTimeline(e.target.value)}>{Object.entries(timelines).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+  <label>{L("الميزانية التقريبية (جنيه)","Approximate budget (EGP)")}</label>
+  <div className="chips">{Object.entries(budgets).map(([k,v])=><button type="button" key={k} className={"chip"+(budget===k?" on":"")} onClick={()=>setBudget(k)}>{v}</button>)}</div>
+  <label>{L("إمتى عايز تبدأ؟","When do you want to start?")}</label>
+  <div className="chips">{Object.entries(timelines).map(([k,v])=><button type="button" key={k} className={"chip"+(timeline===k?" on":"")} onClick={()=>setTimeline(k)}>{v}</button>)}</div>
   <label>{L("تفاصيل إضافية (اختياري)","Extra details (optional)")}</label><textarea rows="3" value={desc} onChange={e=>setDesc(e.target.value)}/>
+ </div>
+ <div className="card summary"><h3>{L("جاهزية طلبك","Brief readiness")}</h3>
+  <div className="meter"><i style={{width:scorePct+"%"}}></i></div>
+  <p className="muted">{score==="hot"?L("طلب قوي — ميزانية وموعد واضحين، هيترد عليك بعرض مبدئي بسرعة.","Strong brief — clear budget and timing; expect a fast preliminary quote."):
+   score==="warm"?L("طلب جاهز تقريباً — كمل بياناتك وهنراجع ونرد بعرض مبدئي.","Nearly ready — add your details and we will review and reply."):
+   L("لسه بتجمع أسعار؟ تمام — ابعت وهنبعتلك نطاق تقريبي يساعدك تقرر.","Still researching? Send it and we will share a ballpark range.")}</p>
+  <div className="breakdown">
+   <div><span>{L("المشروع","Project")}</span><b>{types[ptype]}</b></div>
+   <div><span>{L("الميزانية","Budget")}</span><b>{budgets[budget]}</b></div>
+   <div><span>{L("البدء","Start")}</span><b>{timelines[timeline]}</b></div>
+  </div>
   <Contact L={L} f={f} setF={setF}/>
   <button className="coral" style={{marginTop:14,width:"100%"}} onClick={submit}>{L("إرسال الطلب","Send brief")}</button>
   {done&&<div className="ok">{L("كود طلبك:","Your code:")} <b dir="ltr">{done.code}</b></div>}
- </div></div>;
+ </div></div></div>;
 }
 
 function Track({L,ar,db}){
@@ -295,15 +389,15 @@ function Track({L,ar,db}){
   if(!r){setRec(null);setErr(L("مش لاقيين طلب بالكود ورقم الموبايل دول. جرّب CFG-1001 مع 01012345678 للتجربة.","No request with that code + mobile. Try CFG-1001 with 01012345678 to test."));return}
   setErr("");setRec(r);};
  const flow=rec?FLOWS[rec.type]:[];const idx=rec?flow.indexOf(rec.status):-1;
- return <div><h2>{L("تتبع طلبك","Track your request")}</h2>
- <div className="card" style={{maxWidth:680}}>
+ return <div><PageHead L={L} color="#ffb020" tag={L("متابعة لحظية","Live tracking")} title={L("تتبع طلبك","Track your request")} sub={L("كود الطلب ورقم موبايلك — والحالة قدامك مرحلة مرحلة.","Your code and mobile — status stage by stage.")}/>
+ <div className="card" style={{maxWidth:760}}>
   <div className="row"><div><label>{L("كود الطلب","Request code")}</label><input value={code} onChange={e=>setCode(e.target.value)} placeholder="CFG-1001"/></div>
   <div><label>{L("رقم الموبايل","Mobile")}</label><input inputMode="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01xxxxxxxxx"/></div></div>
   <button className="primary" style={{marginTop:14}} onClick={find}>{L("ابحث","Search")}</button>
   {err&&<div className="err">{err}</div>}
   {rec&&<div style={{marginTop:16}}><h3 dir="ltr" style={{textAlign:"start"}}>{rec.code}</h3>
    <p>{rec.detail}</p>
-   <div className="breakdown">
+   <div className="lightbreak">
     <div><span>{L("الحالة","Status")}</span><span className="badge">{ar?(STATUS_AR[rec.status]||rec.status):rec.status}</span></div>
     {rec.total>0&&<div><span>{L("الإجمالي","Total")}</span><b>{egp(rec.total)}</b></div>}
     {rec.deposit>0&&<div><span>{L("العربون","Deposit")}</span><b>{egp(rec.deposit)}</b></div>}
@@ -311,7 +405,7 @@ function Track({L,ar,db}){
     <div><span>{L("تاريخ الطلب","Requested")}</span><b dir="ltr">{rec.date}</b></div>
    </div>
    <label>{L("مراحل الطلب","Progress")}</label>
-   <div className="row">{flow.map((s,i)=><span key={s} className={"badge "+(i<=idx?"":"grey")} style={{textAlign:"center",padding:"8px 4px"}}>{ar?STATUS_AR[s]:s}{i<=idx?" ✓":""}</span>)}</div>
+   <div className="timeline">{flow.map((s,i)=><span key={s} className={i<=idx?"done":""}>{ar?STATUS_AR[s]:s}{i<=idx?" ✓":""}</span>)}</div>
    <button className="noprint" style={{marginTop:14}} onClick={()=>window.print()}>{L("طباعة العرض / الحجز","Print quote / booking")}</button>
   </div>}
  </div></div>;
@@ -341,14 +435,14 @@ function Admin({L,ar,db,setDb,user,setUser,log,setMsg,setErr}){
  return <div><div className="row"><h2 style={{flex:"1 1 auto"}}>{L("لوحة الإدارة","Admin dashboard")} — {user.role}</h2>
   <button className="narrow" onClick={()=>setUser(null)}>{L("خروج","Log out")}</button></div>
  <div className="grid">
-  <div className="card"><div className="kpi">{db.records.filter(r=>r.status==="new").length}</div><div className="muted">{L("طلبات جديدة","New requests")}</div></div>
-  <div className="card"><div className="kpi">{db.records.length}</div><div className="muted">{L("إجمالي الطلبات والعملاء المحتملين","Total requests & leads")}</div></div>
-  <div className="card"><div className="kpi">{egp(revenue)}</div><div className="muted">{L("قيمة مؤكدة (تجريبي)","Confirmed value (demo)")}</div></div>
-  <div className="card"><div className="kpi">{db.records.filter(r=>r.score==="hot").length}</div><div className="muted">{L("عملاء محتملين ساخنين","Hot leads")}</div></div>
+  <div className="kpi-card" style={{background:"linear-gradient(150deg,#ffe4e4,#ffd9c9)"}}><div className="kpi">{db.records.filter(r=>r.status==="new").length}</div><div className="muted">{L("طلبات جديدة","New requests")}</div></div>
+  <div className="kpi-card" style={{background:"linear-gradient(150deg,#dbe9ff,#cfe4ff)"}}><div className="kpi">{db.records.length}</div><div className="muted">{L("إجمالي الطلبات والعملاء المحتملين","Total requests & leads")}</div></div>
+  <div className="kpi-card" style={{background:"linear-gradient(150deg,#d9f6ef,#b8ecdd)"}}><div className="kpi" style={{fontSize:26}}>{egp(revenue)}</div><div className="muted">{L("قيمة مؤكدة (تجريبي)","Confirmed value (demo)")}</div></div>
+  <div className="kpi-card" style={{background:"linear-gradient(150deg,#eadfff,#ffcfe4)"}}><div className="kpi">{db.records.filter(r=>r.score==="hot").length}</div><div className="muted">{L("عملاء محتملين ساخنين","Hot leads")}</div></div>
  </div>
- <nav className="main noprint" style={{margin:"14px 0"}}>
+ <nav className="tabs noprint">
   {[["queue",L("قوائم الطلبات","Queues")],["rules",L("قواعد الأسعار","Price rules")],["calendar",L("حظر تواريخ","Block dates")],["customers",L("العملاء","Customers")],["reports",L("تقارير","Reports")],["activity",L("سجل النشاط","Activity")]].map(([t,label])=>
-  <button key={t} className={tab===t?"on":""} style={{background:tab===t?"#e4572e":"#fff",color:tab===t?"#fff":"#22312e",borderColor:"#cbd5d1"}} onClick={()=>setTab(t)}>{label}</button>)}
+  <button key={t} className={tab===t?"on":""} style={{background:tab===t?"#191924":"#fff",color:tab===t?"#fff":"#191924"}} onClick={()=>setTab(t)}>{label}</button>)}
  </nav>
  {tab==="queue"&&<div className="card">
   <label>{L("تصفية بالنوع","Filter by type")}</label>
